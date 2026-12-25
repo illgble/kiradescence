@@ -6,7 +6,6 @@ export const PortraitCollection: Collection = {
   path: "src/content/portrait",
   format: "json",
   ui: {
-    router: () => "/portrait",
     filename: {
       slugify: (values) =>
         `${values?.title || "portrait"}`

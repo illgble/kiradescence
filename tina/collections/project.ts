@@ -6,7 +6,6 @@ export const ProjectCollection: Collection = {
   path: "src/content/project",
   format: "json",
   ui: {
-    router: () => "/works",
     filename: {
       slugify: (values) =>
         `${values?.name || "project"}`
