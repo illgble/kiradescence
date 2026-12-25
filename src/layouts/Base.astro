@@ -1,33 +1,39 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import TinaIsland from '@tinacms/astro/TinaIsland.astro';
-import { getConfig } from '../lib/data';
-import { islands } from '../lib/islands';
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Lightbox from "../components/Lightbox.astro";
+import TinaIsland from "@tinacms/astro/TinaIsland.astro";
+import { getConfig, getContact } from "../lib/data";
+import { islands } from "../lib/islands";
 
 interface Props {
 	title: string;
 	description: string;
 	image?: string;
+	page?: string;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, page = "home" } = Astro.props;
 const config = (await getConfig()).data?.config ?? null;
+const contact = (await getContact()).data?.contact ?? null;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} image={image} />
+		<BaseHead title={title} description={description} image={image} favicon={config?.favicon} />
 	</head>
 	<body>
-		<TinaIsland name="global" wrapper={islands.global.wrapper}>
-			<Header config={config} />
+		<TinaIsland name="global" wrapper={islands.global.wrapper} params={{ page }}>
+			<Header config={config} page={page} />
 		</TinaIsland>
-		<slot />
-		<TinaIsland name="global-footer" wrapper={islands['global-footer'].wrapper}>
-			<Footer config={config} />
+		<div class="page-shell">
+			<slot />
+		</div>
+		<TinaIsland name="global-footer" wrapper={islands["global-footer"].wrapper}>
+			<Footer config={config} contact={contact} />
 		</TinaIsland>
+		<Lightbox />
 	</body>
 </html>

@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import TinaIsland from "@tinacms/astro/TinaIsland.astro";
+import WorksBody from "../components/islands/WorksBody.astro";
+import { getConfig, loadWorksGallery } from "../lib/data";
+import { islands } from "../lib/islands";
+
+const gallery = await loadWorksGallery();
+const config = (await getConfig()).data?.config;
+---
+
+<Base
+	title={gallery.page?.seoTitle || "Works"}
+	description={config?.siteDescription || "Works"}
+	page="works"
+>
+	<TinaIsland name="works" wrapper={islands.works.wrapper} primary>
+		<WorksBody page={gallery.page} projects={gallery.projects} />
+	</TinaIsland>
+</Base>

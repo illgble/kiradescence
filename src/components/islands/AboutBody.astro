@@ -1,0 +1,30 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { paragraphs } from "../../lib/format";
+import type { CmsAbout } from "../../lib/data";
+
+interface Props {
+	data?: CmsAbout | null;
+}
+
+const { data } = Astro.props;
+---
+
+{data && (
+	<main class="wrap reveal">
+		<h1 class="page-title" data-tina-field={tinaField(data, "heading")}>{data.heading}</h1>
+		<hr class="rule" />
+		<div class="about-grid">
+			<div class="prose-block">
+				{paragraphs(data.body).map((paragraph) => (
+					<p data-tina-field={tinaField(data, "body")}>{paragraph}</p>
+				))}
+			</div>
+			{data.image && (
+				<figure class="portrait-figure" data-tina-field={tinaField(data, "image")}>
+					<img src={data.image} alt={data.imageAlt || ""} />
+				</figure>
+			)}
+		</div>
+	</main>
+)}

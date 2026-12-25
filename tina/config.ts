@@ -1,7 +1,11 @@
 import { defineConfig } from "tinacms";
-import { BlogCollection } from "./collections/blog";
+import { AboutCollection } from "./collections/about";
+import { ContactCollection } from "./collections/contact";
+import { PortraitPageCollection, WorksPageCollection } from "./collections/gallery-pages";
 import { GlobalConfigCollection } from "./collections/global-config";
-import { PageCollection } from "./collections/page";
+import { HomeCollection } from "./collections/home";
+import { PortraitCollection } from "./collections/portrait";
+import { ProjectCollection } from "./collections/project";
 
 // Your hosting provider likely exposes this as an environment variable
 const branch =
@@ -30,12 +34,16 @@ export default defineConfig({
       publicFolder: "public",
     },
   },
-  // See docs on content modeling for more info on how to setup new content models: https://tina.io/docs/schema/
   schema: {
     collections: [
-      BlogCollection,
-      PageCollection,
       GlobalConfigCollection,
+      HomeCollection,
+      PortraitPageCollection,
+      PortraitCollection,
+      WorksPageCollection,
+      ProjectCollection,
+      AboutCollection,
+      ContactCollection,
     ],
   },
 });

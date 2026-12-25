@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="980" viewBox="0 0 780 980" role="img" aria-label="PLACEHOLDER">
+  <rect width="780" height="980" fill="#eef6f1"/>
+  <rect x="28" y="28" width="724" height="924" rx="28" fill="none" stroke="#9dccb0" stroke-width="3" stroke-dasharray="10 12"/>
+  <circle cx="390.0" cy="372.4" r="124.8" fill="#9dccb0" opacity="0.35"/>
+  <circle cx="362.0" cy="352.8" r="7" fill="#3d2a4a"/>
+  <circle cx="418.0" cy="352.8" r="7" fill="#3d2a4a"/>
+  <path d="M354.0 450.8c18 22 54 22 72 0" fill="none" stroke="#3d2a4a" stroke-width="6" stroke-linecap="round"/>
+  <text x="390.0" y="705.6" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#3d2a4a">PLACEHOLDER</text>
+  <text x="390.0" y="764.4" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#6d5878">Commission — replace me</text>
+</svg>

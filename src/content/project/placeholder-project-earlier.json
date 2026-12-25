@@ -1,0 +1,13 @@
+{
+  "name": "Placeholder project — earlier",
+  "description": "Placeholder — describe an earlier commission. Add or remove images in this project whenever you like.",
+  "date": "2026-06-02T00:00:00.000Z",
+  "images": [
+    {
+      "image": "/placeholders/work-3.svg",
+      "title": "Placeholder piece C",
+      "date": "2026-06-02T00:00:00.000Z",
+      "alt": "Placeholder commissioned work — replace with your image"
+    }
+  ]
+}

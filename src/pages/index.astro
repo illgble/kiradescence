@@ -1,22 +1,22 @@
 ---
-import Base from '../layouts/Base.astro';
-import TinaIsland from '@tinacms/astro/TinaIsland.astro';
-import PageBody from '../components/islands/PageBody.astro';
-import { getConfig, getPage } from '../lib/data';
-import { islands } from '../lib/islands';
+import Base from "../layouts/Base.astro";
+import TinaIsland from "@tinacms/astro/TinaIsland.astro";
+import HomeBody from "../components/islands/HomeBody.astro";
+import { getConfig, getHome } from "../lib/data";
+import { islands } from "../lib/islands";
 
-const slug = 'home';
-const page = await getPage(slug);
-const data = page.data?.page;
-if (!data) return new Response('Not Found', { status: 404 });
-const config = (await getConfig()).data?.config ?? null;
+const home = (await getHome()).data?.home;
+if (!home) return new Response("Not Found", { status: 404 });
+const config = (await getConfig()).data?.config;
 ---
 
 <Base
-	title={data.seoTitle || config?.seo?.title || 'TinaCMS + Astro'}
-	description={config?.seo?.description ?? 'Welcome to my website!'}
+	title={home.seoTitle || config?.siteName || "kiradescence"}
+	description={config?.siteDescription || "Illustration portfolio"}
+	image={home.portrait || undefined}
+	page="home"
 >
-	<TinaIsland name="page" wrapper={islands.page.wrapper} params={{ slug }} primary>
-		<PageBody data={data} />
+	<TinaIsland name="home" wrapper={islands.home.wrapper} primary>
+		<HomeBody data={home} />
 	</TinaIsland>
 </Base>

@@ -1,51 +1,83 @@
-/**
- * Island registry — single source of truth for every editable region the
- * bridge can refresh. Each entry maps a URL slug under `/tina-island/...`
- * to a fetcher + component + wrapper. Adding a new editable region = adding
- * one entry here; the dynamic `[name].ts` route picks it up automatically.
- */
-import type { IslandRegistry } from '@tinacms/astro/experimental';
-import type { QueryResult } from '@tinacms/astro/data';
+import type { IslandRegistry } from "@tinacms/astro/experimental";
+import type { QueryResult } from "@tinacms/astro/data";
+import type { ConfigQuery, ContactQuery } from "../../tina/__generated__/types";
 
-import type { BlogQuery, ConfigQuery, PageQuery } from '../../tina/__generated__/types';
-import type { CmsBlog, CmsConfig, CmsPage } from './data';
-import PageBody from '../components/islands/PageBody.astro';
-import BlogBody from '../components/islands/BlogBody.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { getBlog, getConfig, getPage } from './data';
+import HomeBody from "../components/islands/HomeBody.astro";
+import AboutBody from "../components/islands/AboutBody.astro";
+import ContactBody from "../components/islands/ContactBody.astro";
+import PortraitBody from "../components/islands/PortraitBody.astro";
+import WorksBody from "../components/islands/WorksBody.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import {
+	getAbout,
+	getConfig,
+	getContact,
+	getHome,
+	loadPortraitGallery,
+	loadWorksGallery,
+	type CmsAbout,
+	type CmsConfig,
+	type CmsContact,
+	type CmsHome,
+} from "./data";
 
 export const islands: IslandRegistry = {
-	page: {
-		fetch: (_request, params) => getPage(params.get('slug') ?? 'home'),
-		component: PageBody,
-		wrapper: { tag: 'main' },
+	home: {
+		fetch: () => getHome(),
+		component: HomeBody,
+		wrapper: { tag: "div" },
 		propsFromData: (data) => ({
-			data: (data as QueryResult<PageQuery>).data?.page as CmsPage | undefined,
+			data: (data as QueryResult<{ home: CmsHome }>).data?.home,
 		}),
 	},
-	blog: {
-		fetch: (_request, params) => getBlog(params.get('slug') ?? ''),
-		component: BlogBody,
-		wrapper: { tag: 'article' },
+	about: {
+		fetch: () => getAbout(),
+		component: AboutBody,
+		wrapper: { tag: "div" },
 		propsFromData: (data) => ({
-			data: (data as QueryResult<BlogQuery>).data?.blog as CmsBlog | undefined,
+			data: (data as QueryResult<{ about: CmsAbout }>).data?.about,
 		}),
+	},
+	contact: {
+		fetch: () => getContact(),
+		component: ContactBody,
+		wrapper: { tag: "div" },
+		propsFromData: (data) => ({
+			data: (data as QueryResult<ContactQuery>).data?.contact as CmsContact | undefined,
+		}),
+	},
+	portrait: {
+		fetch: () => loadPortraitGallery(),
+		component: PortraitBody,
+		wrapper: { tag: "div" },
+		propsFromData: (data) => data as Record<string, unknown>,
+	},
+	works: {
+		fetch: () => loadWorksGallery(),
+		component: WorksBody,
+		wrapper: { tag: "div" },
+		propsFromData: (data) => data as Record<string, unknown>,
 	},
 	global: {
 		fetch: () => getConfig(),
 		component: Header,
-		wrapper: { tag: 'div' },
-		propsFromData: (data) => ({
+		wrapper: { tag: "div" },
+		propsFromData: (data, params) => ({
 			config: (data as QueryResult<ConfigQuery>).data?.config as CmsConfig | undefined,
+			page: params.get("page") ?? "home",
 		}),
 	},
-	'global-footer': {
-		fetch: () => getConfig(),
+	"global-footer": {
+		fetch: async () => {
+			const [config, contact] = await Promise.all([getConfig(), getContact()]);
+			return {
+				config: config.data?.config,
+				contact: contact.data?.contact,
+			};
+		},
 		component: Footer,
-		wrapper: { tag: 'div' },
-		propsFromData: (data) => ({
-			config: (data as QueryResult<ConfigQuery>).data?.config as CmsConfig | undefined,
-		}),
+		wrapper: { tag: "div" },
+		propsFromData: (data) => data as Record<string, unknown>,
 	},
 };

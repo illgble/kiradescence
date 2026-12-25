@@ -1,0 +1,18 @@
+{
+  "seoTitle": "Contact — kiradescence",
+  "heading": "Contact",
+  "intro": "Placeholder — say hello, and tell people the best way to reach you.",
+  "email": "hello@example.com",
+  "socialLinks": [
+    {
+      "label": "Placeholder — Instagram",
+      "url": "https://example.com/instagram"
+    },
+    {
+      "label": "Placeholder — other social",
+      "url": "https://example.com/social"
+    }
+  ],
+  "commissionHeading": "Commissions",
+  "commissionInfo": "Placeholder — describe commission work here.\n\nInclude what you offer, starting prices if you share them, how long a piece usually takes, and how someone should get in touch."
+}

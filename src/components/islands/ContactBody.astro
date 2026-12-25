@@ -1,0 +1,48 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { paragraphs } from "../../lib/format";
+import type { CmsContact } from "../../lib/data";
+
+interface Props {
+	data?: CmsContact | null;
+}
+
+const { data } = Astro.props;
+const socials = (data?.socialLinks ?? []).filter((item) => item?.label && item?.url);
+---
+
+{data && (
+	<main class="wrap reveal">
+		<h1 class="page-title" data-tina-field={tinaField(data, "heading")}>{data.heading}</h1>
+		<hr class="rule" />
+		{data.intro && (
+			<p class="lede" data-tina-field={tinaField(data, "intro")}>{data.intro}</p>
+		)}
+		<div class="contact-grid">
+			<div>
+				<p>Email</p>
+				<a class="email-link" href={`mailto:${data.email}`} data-tina-field={tinaField(data, "email")}>{data.email}</a>
+				{data.email === "hello@example.com" && (
+					<p class="lede" style="text-align:left;margin:0.6rem 0 0;">Placeholder — replace this email on the Contact page.</p>
+				)}
+				{socials.length > 0 && (
+					<ul class="social-list">
+						{socials.map((link) => (
+							<li>
+								<a href={link.url} data-tina-field={tinaField(link, "label")}>{link.label}</a>
+							</li>
+						))}
+					</ul>
+				)}
+			</div>
+			<section class="commission">
+				{data.commissionHeading && (
+					<h2 data-tina-field={tinaField(data, "commissionHeading")}>{data.commissionHeading}</h2>
+				)}
+				{paragraphs(data.commissionInfo).map((paragraph) => (
+					<p data-tina-field={tinaField(data, "commissionInfo")}>{paragraph}</p>
+				))}
+			</section>
+		</div>
+	</main>
+)}

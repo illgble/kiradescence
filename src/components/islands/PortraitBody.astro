@@ -1,0 +1,42 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { formatDate } from "../../lib/format";
+import type { CmsPortrait, CmsPortraitPage } from "../../lib/data";
+
+interface Props {
+	page?: CmsPortraitPage | null;
+	portraits?: CmsPortrait[];
+}
+
+const { page, portraits = [] } = Astro.props;
+---
+
+<main class="wrap reveal">
+	{page && (
+		<>
+			<h1 class="page-title" data-tina-field={tinaField(page, "heading")}>{page.heading}</h1>
+			<hr class="rule" />
+			{page.intro && <p class="lede" data-tina-field={tinaField(page, "intro")}>{page.intro}</p>}
+		</>
+	)}
+	<div class="gallery">
+		{portraits.map((portrait) => (
+			<figure class="art-card">
+				<button
+					type="button"
+					data-lightbox
+					data-full={portrait.image}
+					data-alt={portrait.alt || portrait.title}
+					data-caption={`${portrait.title}${portrait.date ? " · " + formatDate(portrait.date) : ""}`}
+					data-tina-field={tinaField(portrait, "image")}
+				>
+					<img src={portrait.image} alt={portrait.alt || portrait.title} />
+				</button>
+				<figcaption class="art-meta">
+					<h3 data-tina-field={tinaField(portrait, "title")}>{portrait.title}</h3>
+					<p data-tina-field={tinaField(portrait, "date")}>{formatDate(portrait.date)}</p>
+				</figcaption>
+			</figure>
+		))}
+	</div>
+</main>

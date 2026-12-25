@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import TinaIsland from "@tinacms/astro/TinaIsland.astro";
+import AboutBody from "../components/islands/AboutBody.astro";
+import { getAbout, getConfig } from "../lib/data";
+import { islands } from "../lib/islands";
+
+const about = (await getAbout()).data?.about;
+if (!about) return new Response("Not Found", { status: 404 });
+const config = (await getConfig()).data?.config;
+---
+
+<Base
+	title={about.seoTitle || "About"}
+	description={config?.siteDescription || "About"}
+	image={about.image || undefined}
+	page="about"
+>
+	<TinaIsland name="about" wrapper={islands.about.wrapper} primary>
+		<AboutBody data={about} />
+	</TinaIsland>
+</Base>

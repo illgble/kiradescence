@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import TinaIsland from "@tinacms/astro/TinaIsland.astro";
+import ContactBody from "../components/islands/ContactBody.astro";
+import { getConfig, getContact } from "../lib/data";
+import { islands } from "../lib/islands";
+
+const contact = (await getContact()).data?.contact;
+if (!contact) return new Response("Not Found", { status: 404 });
+const config = (await getConfig()).data?.config;
+---
+
+<Base
+	title={contact.seoTitle || "Contact"}
+	description={config?.siteDescription || "Contact"}
+	page="contact"
+>
+	<TinaIsland name="contact" wrapper={islands.contact.wrapper} primary>
+		<ContactBody data={contact} />
+	</TinaIsland>
+</Base>

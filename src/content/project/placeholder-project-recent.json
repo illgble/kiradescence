@@ -1,0 +1,19 @@
+{
+  "name": "Placeholder project — recent",
+  "description": "Placeholder — describe this commission: who it was for, and what you made.",
+  "date": "2026-11-20T00:00:00.000Z",
+  "images": [
+    {
+      "image": "/placeholders/work-1.svg",
+      "title": "Placeholder piece A",
+      "date": "2026-11-20T00:00:00.000Z",
+      "alt": "Placeholder commissioned work — replace with your image"
+    },
+    {
+      "image": "/placeholders/work-2.svg",
+      "title": "Placeholder piece B",
+      "date": "2026-11-18T00:00:00.000Z",
+      "alt": "Placeholder commissioned work — replace with your image"
+    }
+  ]
+}

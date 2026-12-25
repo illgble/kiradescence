@@ -1,0 +1,53 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { formatDate, paragraphs } from "../../lib/format";
+import type { CmsProject, CmsWorksPage } from "../../lib/data";
+
+interface Props {
+	page?: CmsWorksPage | null;
+	projects?: CmsProject[];
+}
+
+const { page, projects = [] } = Astro.props;
+---
+
+<main class="wrap reveal">
+	{page && (
+		<>
+			<h1 class="page-title" data-tina-field={tinaField(page, "heading")}>{page.heading}</h1>
+			<hr class="rule" />
+			{page.intro && <p class="lede" data-tina-field={tinaField(page, "intro")}>{page.intro}</p>}
+		</>
+	)}
+	{projects.map((project) => (
+		<section class="project">
+			<h2 data-tina-field={tinaField(project, "name")}>{project.name}</h2>
+			{project.date && <p data-tina-field={tinaField(project, "date")}>{formatDate(project.date)}</p>}
+			<div class="project-copy">
+				{paragraphs(project.description).map((paragraph) => (
+					<p data-tina-field={tinaField(project, "description")}>{paragraph}</p>
+				))}
+			</div>
+			<div class="gallery">
+				{(project.images ?? []).filter((item) => item?.image).map((item) => (
+					<figure class="art-card">
+						<button
+							type="button"
+							data-lightbox
+							data-full={item.image}
+							data-alt={item.alt || item.title}
+							data-caption={`${item.title}${item.date ? " · " + formatDate(item.date) : ""} · ${project.name}`}
+							data-tina-field={tinaField(item, "image")}
+						>
+							<img src={item.image} alt={item.alt || item.title} />
+						</button>
+						<figcaption class="art-meta">
+							<h3 data-tina-field={tinaField(item, "title")}>{item.title}</h3>
+							<p data-tina-field={tinaField(item, "date")}>{formatDate(item.date)}</p>
+						</figcaption>
+					</figure>
+				))}
+			</div>
+		</section>
+	))}
+</main>
