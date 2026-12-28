@@ -5,6 +5,7 @@ import { PortraitPageCollection, WorksPageCollection } from "./collections/galle
 import { GlobalConfigCollection } from "./collections/global-config";
 import { HomeCollection } from "./collections/home";
 import { PortraitCollection } from "./collections/portrait";
+import { PortraitGroupCollection } from "./collections/portrait-group";
 import { ProjectCollection } from "./collections/project";
 
 // Your hosting provider likely exposes this as an environment variable
@@ -39,6 +40,7 @@ export default defineConfig({
       GlobalConfigCollection,
       HomeCollection,
       PortraitPageCollection,
+      PortraitGroupCollection,
       PortraitCollection,
       WorksPageCollection,
       ProjectCollection,

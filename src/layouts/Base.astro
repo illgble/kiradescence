@@ -4,7 +4,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Lightbox from "../components/Lightbox.astro";
 import TinaIsland from "@tinacms/astro/TinaIsland.astro";
-import { getConfig, getContact } from "../lib/data";
+import { getConfig } from "../lib/data";
 import { islands } from "../lib/islands";
 
 interface Props {
@@ -16,7 +16,6 @@ interface Props {
 
 const { title, description, image, page = "home" } = Astro.props;
 const config = (await getConfig()).data?.config ?? null;
-const contact = (await getContact()).data?.contact ?? null;
 ---
 
 <!doctype html>
@@ -28,11 +27,11 @@ const contact = (await getContact()).data?.contact ?? null;
 		<TinaIsland name="global" wrapper={islands.global.wrapper} params={{ page }}>
 			<Header config={config} page={page} />
 		</TinaIsland>
-		<div class="page-shell">
+		<div class:list={["page-shell", page === "home" && "page-shell-home"]}>
 			<slot />
 		</div>
 		<TinaIsland name="global-footer" wrapper={islands["global-footer"].wrapper}>
-			<Footer config={config} contact={contact} />
+			<Footer config={config} />
 		</TinaIsland>
 		<Lightbox />
 	</body>

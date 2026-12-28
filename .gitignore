@@ -58,3 +58,8 @@ node_modules/
 .netlify
 .wrangler
 dist
+
+# Generated at build time from portrait EXIF and resized gallery images
+.cache/
+public/_derived/
+src/generated/portrait-meta.json

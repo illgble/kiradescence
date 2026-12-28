@@ -70,11 +70,8 @@ export const islands: IslandRegistry = {
 	},
 	"global-footer": {
 		fetch: async () => {
-			const [config, contact] = await Promise.all([getConfig(), getContact()]);
-			return {
-				config: config.data?.config,
-				contact: contact.data?.contact,
-			};
+			const config = await getConfig();
+			return { config: config.data?.config };
 		},
 		component: Footer,
 		wrapper: { tag: "div" },

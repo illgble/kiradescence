@@ -38,7 +38,8 @@ export const HomeCollection: Collection = {
       name: "portrait",
       label: "Self-portrait",
       type: "image",
-      description: "Your illustration, shown beside the introduction. It is not cropped.",
+      description:
+        "Your illustration beside the introduction. A still image, GIF, or animated WebP all work. It is not cropped.",
     },
     {
       name: "portraitAlt",
@@ -47,10 +48,53 @@ export const HomeCollection: Collection = {
       description: "A short description of the illustration, for people who cannot see it.",
     },
     {
-      name: "aboutLinkLabel",
-      label: "About link text",
+      name: "portraitAnimation",
+      label: "Animated self-portrait (optional)",
       type: "string",
-      description: "Link under the introduction, for example “More about me”.",
+      description:
+        "Optional. Upload a WebM, animated WebP, GIF, or Lottie JSON in the Media Manager, then paste its path here, for example /wave.webm. If this is set, it replaces the still image. Keep the still image as the fallback.",
+    },
+    {
+      name: "portraitAnimationFallback",
+      label: "Safari animation fallback (optional)",
+      type: "string",
+      description:
+        "Optional. Safari cannot play transparent WebM. Upload an HEVC video with transparency, or an animated WebP, and paste its path here.",
+    },
+    {
+      name: "contactButtonLabel",
+      label: "Intro button text",
+      type: "string",
+      description: "Button inside the speech bubble. It links to the Contact page.",
+    },
+    {
+      name: "contactHeading",
+      label: "Contact area heading",
+      type: "string",
+      description: "The large heading near the bottom of the home page, for example “Let’s get in touch!”",
+    },
+    {
+      name: "contactText",
+      label: "Contact area text",
+      type: "string",
+      ui: { component: "textarea" },
+      description: "A few lines under the contact heading. Separate paragraphs with a blank line.",
+    },
+    {
+      name: "contactIllustration",
+      label: "Contact area illustration",
+      type: "image",
+      description: "Drawing on the left of the contact area. A placeholder is there until you upload yours.",
+    },
+    {
+      name: "contactIllustrationAlt",
+      label: "Contact illustration description",
+      type: "string",
+    },
+    {
+      name: "contactAreaButtonLabel",
+      label: "Contact area button text",
+      type: "string",
     },
     {
       name: "instagramHeading",

@@ -1,5 +1,8 @@
 {
-  "seoTitle": "Portrait — kiradescence",
-  "heading": "Portrait",
-  "intro": "Placeholder — a short note about your portrait work. Add, edit, or remove pieces under Portraits in the editor. Newest work appears first."
+  "seoTitle": "Portraits — kiradescence",
+  "heading": "Portraits",
+  "intro": "Placeholder — a short note about your portrait work. Add, edit, or remove pieces under Portraits in the editor. Newest work appears first.",
+  "illustration": "/placeholders/portraits-hero.svg",
+  "illustrationAlt": "Placeholder illustration — replace with your drawing",
+  "contactButtonLabel": "Contact me"
 }

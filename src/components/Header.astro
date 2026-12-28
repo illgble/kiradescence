@@ -10,11 +10,11 @@ interface Props {
 const { config, page = "home" } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const tabs = [
-	{ href: "/", label: "Home", id: "home" },
-	{ href: "/portrait", label: "Portrait", id: "portrait" },
-	{ href: "/about", label: "About", id: "about" },
-	{ href: "/works", label: "Works", id: "works" },
-	{ href: "/contact", label: "Contact", id: "contact" },
+	{ href: "/", label: "Home" },
+	{ href: "/portraits", label: "Portraits" },
+	{ href: "/about", label: "About" },
+	{ href: "/works", label: "Works" },
+	{ href: "/contact", label: "Contact" },
 ];
 
 function isCurrent(href: string) {

@@ -9,33 +9,52 @@ interface Props {
 }
 
 const { page, portraits = [] } = Astro.props;
+
+function caption(portrait: CmsPortrait) {
+	return [formatDate(portrait.displayDate), portrait.displayLocation].filter(Boolean).join(" · ");
+}
 ---
 
-<main class="wrap reveal">
+<main class="wrap reveal portraits-page">
 	{page && (
-		<>
-			<h1 class="page-title" data-tina-field={tinaField(page, "heading")}>{page.heading}</h1>
-			<hr class="rule" />
-			{page.intro && <p class="lede" data-tina-field={tinaField(page, "intro")}>{page.intro}</p>}
-		</>
+		<header class="portraits-intro">
+			{page.illustration && (
+				<figure class="portraits-hero-art" data-tina-field={tinaField(page, "illustration")}>
+					<img src={page.illustration} alt={page.illustrationAlt || "Placeholder illustration"} />
+				</figure>
+			)}
+			<div>
+				<h1 class="page-title" data-tina-field={tinaField(page, "heading")}>{page.heading}</h1>
+				{page.intro && <p class="lede" data-tina-field={tinaField(page, "intro")}>{page.intro}</p>}
+				<a class="button" href="/contact/" data-tina-field={tinaField(page, "contactButtonLabel")}>
+					{page.contactButtonLabel || "Contact me"}
+				</a>
+			</div>
+		</header>
 	)}
-	<div class="gallery">
+	<div class="masonry">
 		{portraits.map((portrait) => (
-			<figure class="art-card">
+			<figure class="portrait-tile">
 				<button
 					type="button"
 					data-lightbox
 					data-full={portrait.image}
 					data-alt={portrait.alt || portrait.title}
-					data-caption={`${portrait.title}${portrait.date ? " · " + formatDate(portrait.date) : ""}`}
+					data-caption={caption(portrait)}
 					data-tina-field={tinaField(portrait, "image")}
 				>
-					<img src={portrait.image} alt={portrait.alt || portrait.title} />
+					<img
+						src={portrait.image}
+						srcset={portrait.srcset || undefined}
+						sizes="(max-width: 520px) 100vw, (max-width: 900px) 50vw, 33vw"
+						width={portrait.width || undefined}
+						height={portrait.height || undefined}
+						alt={portrait.alt || portrait.title}
+						loading="lazy"
+						decoding="async"
+					/>
+					<span class="portrait-hover">{caption(portrait)}</span>
 				</button>
-				<figcaption class="art-meta">
-					<h3 data-tina-field={tinaField(portrait, "title")}>{portrait.title}</h3>
-					<p data-tina-field={tinaField(portrait, "date")}>{formatDate(portrait.date)}</p>
-				</figcaption>
 			</figure>
 		))}
 	</div>

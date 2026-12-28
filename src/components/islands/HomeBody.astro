@@ -1,7 +1,8 @@
 ---
 import { tinaField } from "@tinacms/astro/tina-field";
-import { paragraphs, resolveInstagram } from "../../lib/format";
+import { mediaKind, paragraphs, resolveInstagram } from "../../lib/format";
 import type { CmsHome } from "../../lib/data";
+import WaveDivider from "../WaveDivider.astro";
 
 interface Props {
 	data?: CmsHome | null;
@@ -9,41 +10,89 @@ interface Props {
 
 const { data } = Astro.props;
 const feed = data ? resolveInstagram(data.instagramFeedId, data.instagramEmbed) : null;
+const animation = data?.portraitAnimation?.trim() || "";
+const fallback = data?.portraitAnimationFallback?.trim() || "";
+const still = data?.portrait || "";
+const kind = animation ? mediaKind(animation) : mediaKind(still);
+const fallbackKind = mediaKind(fallback);
 ---
 
 {data && (
-	<main class="wrap reveal">
-		<section class="intro-grid">
-			<div class="intro-copy">
-				<h1 class="greeting" data-tina-field={tinaField(data, "greeting")}>{data.greeting}</h1>
-				{paragraphs(data.intro).map((paragraph) => (
-					<p data-tina-field={tinaField(data, "intro")}>{paragraph}</p>
-				))}
-				{data.aboutLinkLabel && (
-					<a class="text-link" href="/about" data-tina-field={tinaField(data, "aboutLinkLabel")}>{data.aboutLinkLabel} →</a>
-				)}
-			</div>
-			{data.portrait && (
-				<figure class="portrait-figure" data-tina-field={tinaField(data, "portrait")}>
-					<img src={data.portrait} alt={data.portraitAlt || "Self-portrait"} />
+	<main class="home-main">
+		<section class="hero">
+			<div class="wrap hero-grid">
+				<div class="speech">
+					<h1 class="greeting" data-tina-field={tinaField(data, "greeting")}>{data.greeting}</h1>
+					{paragraphs(data.intro).map((paragraph) => (
+						<p data-tina-field={tinaField(data, "intro")}>{paragraph}</p>
+					))}
+					<a class="button" href="/contact/" data-tina-field={tinaField(data, "contactButtonLabel")}>
+						{data.contactButtonLabel || "Contact me"}
+					</a>
+				</div>
+				<figure class="hero-art" data-slide-in data-tina-field={tinaField(data, animation ? "portraitAnimation" : "portrait")}>
+					{kind === "video" ? (
+						<video
+							class="hero-media"
+							autoplay
+							muted
+							loop
+							playsinline
+							poster={still || undefined}
+							data-hero-video
+							aria-label={data.portraitAlt || "Self-portrait"}
+						>
+							{fallbackKind === "video" && <source src={fallback} type={fallback.endsWith(".mov") ? "video/quicktime" : "video/mp4"} />}
+							<source src={animation} type={animation.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+						</video>
+					) : kind === "lottie" ? (
+						<div class="hero-media" data-lottie={animation} aria-label={data.portraitAlt || "Self-portrait"}></div>
+					) : (
+						<img class="hero-media" src={animation || still} alt={data.portraitAlt || "Self-portrait"} />
+					)}
+					{kind !== "image" && still && (
+						<img class="hero-media hero-still" src={still} alt={data.portraitAlt || "Self-portrait"} hidden />
+					)}
 				</figure>
-			)}
+			</div>
+			<WaveDivider tone="pink" />
 		</section>
 
 		{feed && (
-			<section class="section-block" id="instagram">
-				<h2 data-tina-field={tinaField(data, "instagramHeading")}>{data.instagramHeading || "Latest from Instagram"}</h2>
-				<hr class="rule" />
-				{feed.feedId ? (
-					<>
-						<behold-widget feed-id={feed.feedId}></behold-widget>
-						<script type="module" src="https://w.behold.so/widget.js"></script>
-					</>
-				) : (
-					<div class="instagram-embed" data-instagram-embed set:html={feed.embed} />
-				)}
+			<section class="instagram" id="instagram">
+				<div class="wrap">
+					<h2 data-tina-field={tinaField(data, "instagramHeading")}>{data.instagramHeading || "Latest from Instagram"}</h2>
+					{feed.feedId ? (
+						<>
+							<behold-widget feed-id={feed.feedId}></behold-widget>
+							<script type="module" src="https://w.behold.so/widget.js"></script>
+						</>
+					) : (
+						<div class="instagram-embed" data-instagram-embed set:html={feed.embed} />
+					)}
+				</div>
+				<WaveDivider tone="paper" flip />
 			</section>
 		)}
+
+		<section class="contact-band">
+			<div class="wrap contact-band-grid">
+				{data.contactIllustration && (
+					<figure class="contact-art" data-tina-field={tinaField(data, "contactIllustration")}>
+						<img src={data.contactIllustration} alt={data.contactIllustrationAlt || "Placeholder illustration"} />
+					</figure>
+				)}
+				<div>
+					<h2 class="hand-heading" data-tina-field={tinaField(data, "contactHeading")}>{data.contactHeading || "Let’s get in touch!"}</h2>
+					{paragraphs(data.contactText).map((paragraph) => (
+						<p data-tina-field={tinaField(data, "contactText")}>{paragraph}</p>
+					))}
+					<a class="button" href="/contact/" data-tina-field={tinaField(data, "contactAreaButtonLabel")}>
+						{data.contactAreaButtonLabel || "Contact me"}
+					</a>
+				</div>
+			</div>
+		</section>
 	</main>
 )}
 
@@ -58,6 +107,62 @@ const feed = data ? resolveInstagram(data.instagramFeedId, data.instagramEmbed) 
 			});
 		});
 	}
+
+	function respectMotion() {
+		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		document.querySelectorAll<HTMLElement>("[data-slide-in]").forEach((el) => {
+			el.classList.toggle("is-sliding", !reduce);
+		});
+		document.querySelectorAll<HTMLVideoElement>("[data-hero-video]").forEach((video) => {
+			const still = video.parentElement?.querySelector<HTMLImageElement>(".hero-still");
+			if (reduce) {
+				video.pause();
+				video.hidden = true;
+				if (still) still.hidden = false;
+			} else {
+				video.hidden = false;
+				if (still) still.hidden = true;
+				video.play().catch(() => {});
+			}
+		});
+	}
+
+	async function playLottie() {
+		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const nodes = document.querySelectorAll<HTMLElement>("[data-lottie]");
+		for (const node of nodes) {
+			const src = node.dataset.lottie;
+			const still = node.parentElement?.querySelector<HTMLImageElement>(".hero-still");
+			if (!src || reduce) {
+				node.hidden = true;
+				if (still) still.hidden = false;
+				continue;
+			}
+			try {
+				const mod = await import("https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/+esm");
+				const lottie = mod.default;
+				node.hidden = false;
+				if (still) still.hidden = true;
+				lottie.loadAnimation({
+					container: node,
+					renderer: "svg",
+					loop: true,
+					autoplay: true,
+					path: src,
+				});
+			} catch {
+				node.hidden = true;
+				if (still) still.hidden = false;
+			}
+		}
+	}
+
 	runEmbedScripts();
-	document.addEventListener("astro:page-load", runEmbedScripts);
+	respectMotion();
+	playLottie();
+	document.addEventListener("astro:page-load", () => {
+		runEmbedScripts();
+		respectMotion();
+		playLottie();
+	});
 </script>

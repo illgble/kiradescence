@@ -1,39 +1,22 @@
 ---
 import { tinaField } from "@tinacms/astro/tina-field";
-import type { CmsConfig, CmsContact } from "../lib/data";
+import type { CmsConfig } from "../lib/data";
 
 interface Props {
 	config?: CmsConfig | null;
-	contact?: CmsContact | null;
 }
 
-const { config, contact } = Astro.props;
-const year = new Date().getFullYear();
-const socials = (contact?.socialLinks ?? []).filter((item) => item?.label && item?.url);
+const { config } = Astro.props;
+const name = config?.copyrightName || config?.ownerName || "Kira";
+const year = config?.copyrightYear || "2026";
 ---
 
 <footer class="site-footer">
 	<div class="wrap">
 		<p>
-			&copy; {year}
-			<span data-tina-field={config ? tinaField(config, "ownerName") : undefined}>{config?.ownerName || "Kira"}</span>
+			©
+			<span data-tina-field={config ? tinaField(config, "copyrightName") : undefined}>{name}</span>
+			<span data-tina-field={config ? tinaField(config, "copyrightYear") : undefined}>{year}</span>
 		</p>
-		<div>
-			{contact?.email && (
-				<p>
-					<a href={`mailto:${contact.email}`} data-tina-field={tinaField(contact, "email")}>{contact.email}</a>
-				</p>
-			)}
-			{socials.length > 0 && (
-				<p>
-					{socials.map((link, index) => (
-						<>
-							{index > 0 && " · "}
-							<a href={link.url} data-tina-field={tinaField(link, "label")}>{link.label}</a>
-						</>
-					))}
-				</p>
-			)}
-		</div>
 	</div>
 </footer>

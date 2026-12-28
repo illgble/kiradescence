@@ -26,6 +26,16 @@ export function resolveInstagram(feedId?: string | null, embed?: string | null) 
 	return { feedId: null, embed: code };
 }
 
+export function mediaKind(src?: string | null) {
+	const clean = src?.split("?")[0]?.toLowerCase() ?? "";
+	if (!clean) return "none";
+	if (clean.endsWith(".json")) return "lottie";
+	if (clean.endsWith(".webm") || clean.endsWith(".mp4") || clean.endsWith(".mov") || clean.endsWith(".m4v")) {
+		return "video";
+	}
+	return "image";
+}
+
 export function faviconType(href: string) {
 	const clean = href.split("?")[0]?.toLowerCase() ?? "";
 	if (clean.endsWith(".svg")) return "image/svg+xml";

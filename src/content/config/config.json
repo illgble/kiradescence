@@ -2,5 +2,7 @@
   "siteName": "kiradescence",
   "siteDescription": "Placeholder — illustration portfolio for Kira. Replace this description in Site settings.",
   "ownerName": "Kira",
-  "favicon": "/favicon.svg"
+  "favicon": "/favicon.svg",
+  "copyrightName": "Kira",
+  "copyrightYear": "2026"
 }

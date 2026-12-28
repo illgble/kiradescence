@@ -40,5 +40,17 @@ export const GlobalConfigCollection: Collection = {
       description:
         "The small icon in the browser tab. A square image works best. Upload one of your illustrations, or replace public/favicon.svg.",
     },
+    {
+      name: "copyrightName",
+      label: "Copyright name",
+      type: "string",
+      description: "Shown in the footer after the copyright mark.",
+    },
+    {
+      name: "copyrightYear",
+      label: "Copyright year",
+      type: "string",
+      description: "Shown in the footer, for example 2026.",
+    },
   ],
 };

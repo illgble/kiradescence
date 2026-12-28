@@ -56,7 +56,7 @@ export default defineConfig({
 	site: getSiteUrl(),
 	output: 'static',
 	adapter: await getAdapter(),
-	redirects: { '/home': '/' },
+	redirects: { '/home': '/', '/portrait': '/portraits/' },
 	integrations: [mdx(), sitemap(), tina()],
 	build: {
 		// Inline the (~10 KiB) bundled CSS into a <style> in <head> instead of a

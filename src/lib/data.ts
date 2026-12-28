@@ -22,6 +22,9 @@ export const getWorksPage = () =>
 export const listPortraits = () =>
 	requestWithMetadata(client.queries.portraitConnection({ first: 200 }));
 
+export const listPortraitGroups = () =>
+	requestWithMetadata(client.queries.portraitGroupConnection({ first: 100 }));
+
 export const listProjects = () =>
 	requestWithMetadata(client.queries.projectConnection({ first: 200 }));
 
@@ -29,11 +32,51 @@ function byDateDesc(a?: string | null, b?: string | null) {
 	return (b ? new Date(b).valueOf() : 0) - (a ? new Date(a).valueOf() : 0);
 }
 
+type PortraitMeta = {
+	exifDate?: string;
+	exifLocation?: string;
+	srcset?: string;
+	width?: number | null;
+	height?: number | null;
+};
+
+async function readPortraitMeta(): Promise<Record<string, PortraitMeta>> {
+	try {
+		const mod = await import("../generated/portrait-meta.json");
+		return (mod.default ?? mod) as Record<string, PortraitMeta>;
+	} catch {
+		return {};
+	}
+}
+
+function groupRecord(group: unknown) {
+	if (!group || typeof group !== "object") return null;
+	return group as { date?: string | null; location?: string | null; name?: string | null };
+}
+
 export async function loadPortraitGallery() {
-	const [page, portraits] = await Promise.all([getPortraitPage(), listPortraits()]);
+	const [page, portraits, meta] = await Promise.all([
+		getPortraitPage(),
+		listPortraits(),
+		readPortraitMeta(),
+	]);
 	const items = (portraits.data.portraitConnection.edges ?? [])
 		.flatMap((edge) => (edge?.node ? [edge.node] : []))
-		.sort((a, b) => byDateDesc(a.date, b.date));
+		.map((portrait) => {
+			const extra = meta[portrait._sys.filename] ?? {};
+			const group = groupRecord(portrait.group);
+			const displayDate = portrait.date || group?.date || extra.exifDate || "";
+			const displayLocation = portrait.location || group?.location || extra.exifLocation || "";
+			return {
+				...portrait,
+				displayDate,
+				displayLocation,
+				srcset: extra.srcset || "",
+				width: extra.width ?? null,
+				height: extra.height ?? null,
+			};
+		})
+		.sort((a, b) => byDateDesc(a.displayDate, b.displayDate));
 	return { page: page.data.portraitPage, portraits: items };
 }
 
@@ -51,9 +94,7 @@ export type CmsAbout = NonNullable<Awaited<ReturnType<typeof getAbout>>["data"][
 export type CmsContact = NonNullable<Awaited<ReturnType<typeof getContact>>["data"]["contact"]>;
 export type CmsPortraitPage = NonNullable<Awaited<ReturnType<typeof getPortraitPage>>["data"]["portraitPage"]>;
 export type CmsWorksPage = NonNullable<Awaited<ReturnType<typeof getWorksPage>>["data"]["worksPage"]>;
-export type CmsPortrait = NonNullable<
-	NonNullable<Awaited<ReturnType<typeof listPortraits>>["data"]["portraitConnection"]["edges"]>[number]
->["node"];
+export type CmsPortrait = Awaited<ReturnType<typeof loadPortraitGallery>>["portraits"][number];
 export type CmsProject = NonNullable<
 	NonNullable<Awaited<ReturnType<typeof listProjects>>["data"]["projectConnection"]["edges"]>[number]
 >["node"];

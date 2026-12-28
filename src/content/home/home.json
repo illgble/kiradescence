@@ -4,8 +4,15 @@
   "intro": "Placeholder — I’m Kira, an illustrator. Replace this introduction with a few sentences about yourself and the work you make. Your self-portrait sits beside this text.",
   "portrait": "/placeholders/self-portrait.svg",
   "portraitAlt": "Placeholder self-portrait — replace with your illustration",
-  "aboutLinkLabel": "More about me",
+  "portraitAnimation": "",
+  "portraitAnimationFallback": "",
+  "contactButtonLabel": "Contact me",
   "instagramHeading": "Latest from Instagram",
   "instagramFeedId": "9j09ORyAStYtyLm999To",
-  "instagramEmbed": ""
+  "instagramEmbed": "",
+  "contactHeading": "Let’s get in touch!",
+  "contactText": "Placeholder — a few lines about commissions or saying hello.\n\nReplace this text, then point the button at your Contact page.",
+  "contactIllustration": "/placeholders/contact.svg",
+  "contactIllustrationAlt": "Placeholder illustration — replace with your drawing",
+  "contactAreaButtonLabel": "Contact me"
 }
