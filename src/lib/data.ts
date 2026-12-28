@@ -54,29 +54,72 @@ function groupRecord(group: unknown) {
 	return group as { date?: string | null; location?: string | null; name?: string | null };
 }
 
+async function portraitFilesFromDisk() {
+	try {
+		const { readdir, readFile } = await import("node:fs/promises");
+		const path = await import("node:path");
+		const dir = path.join(process.cwd(), "src/content/portrait");
+		const files = (await readdir(dir)).filter((name) => name.endsWith(".json"));
+		const records = [];
+		for (const name of files) {
+			const data = JSON.parse(await readFile(path.join(dir, name), "utf8"));
+			records.push({
+				...data,
+				_sys: { filename: name.replace(/\.json$/, "") },
+			});
+		}
+		return records;
+	} catch {
+		return [];
+	}
+}
+
+async function groupFromDisk(group: unknown) {
+	const existing = groupRecord(group);
+	if (existing?.location || existing?.date || existing?.name) return existing;
+	if (typeof group !== "string") return existing;
+	try {
+		const { readFile } = await import("node:fs/promises");
+		const path = await import("node:path");
+		const relative = group.replace(/^.*portrait-group\//, "").replace(/\.json$/, "");
+		const file = path.join(process.cwd(), "src/content/portrait-group", `${relative}.json`);
+		return JSON.parse(await readFile(file, "utf8"));
+	} catch {
+		return existing;
+	}
+}
+
 export async function loadPortraitGallery() {
-	const [page, portraits, meta] = await Promise.all([
+	const [page, portraits, meta, disk] = await Promise.all([
 		getPortraitPage(),
 		listPortraits(),
 		readPortraitMeta(),
+		portraitFilesFromDisk(),
 	]);
-	const items = (portraits.data.portraitConnection.edges ?? [])
-		.flatMap((edge) => (edge?.node ? [edge.node] : []))
-		.map((portrait) => {
-			const extra = meta[portrait._sys.filename] ?? {};
-			const group = groupRecord(portrait.group);
-			const displayDate = portrait.date || group?.date || extra.exifDate || "";
-			const displayLocation = portrait.location || group?.location || extra.exifLocation || "";
-			return {
-				...portrait,
-				displayDate,
-				displayLocation,
-				srcset: extra.srcset || "",
-				width: extra.width ?? null,
-				height: extra.height ?? null,
-			};
-		})
-		.sort((a, b) => byDateDesc(a.displayDate, b.displayDate));
+	const fromTina = (portraits.data.portraitConnection.edges ?? []).flatMap((edge) =>
+		edge?.node ? [edge.node] : [],
+	);
+	const seen = new Set(fromTina.map((portrait) => portrait._sys.filename));
+	const merged = [
+		...fromTina,
+		...disk.filter((portrait) => !seen.has(portrait._sys.filename)),
+	];
+	const items = [];
+	for (const portrait of merged) {
+		const extra = meta[portrait._sys.filename] ?? {};
+		const group = await groupFromDisk(portrait.group);
+		const displayDate = portrait.date || group?.date || extra.exifDate || "";
+		const displayLocation = portrait.location || group?.location || extra.exifLocation || "";
+		items.push({
+			...portrait,
+			displayDate,
+			displayLocation,
+			srcset: extra.srcset || "",
+			width: extra.width ?? null,
+			height: extra.height ?? null,
+		});
+	}
+	items.sort((a, b) => byDateDesc(a.displayDate, b.displayDate));
 	return { page: page.data.portraitPage, portraits: items };
 }
 
